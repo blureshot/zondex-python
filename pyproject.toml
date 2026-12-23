@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zondex"
+dynamic = ["version"]
+description = "Official Python SDK for the Zondex website technology API: technographics lookup, bulk domain enrichment and lead list export"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "BuildTM LLC", email = "support@zondex.io" }]
+maintainers = [{ name = "BuildTM LLC (Zondex)", email = "support@zondex.io" }]
+keywords = [
+  "technographics", "technology lookup", "domain enrichment", "website technology",
+  "tech stack", "lead generation", "b2b data", "zondex", "sdk", "api client",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://zondex.io/"
+Documentation = "https://zondex.io/api/"
+Pricing = "https://zondex.io/pricing/"
+Repository = "https://github.com/blureshot/zondex-python"
+Issues = "https://github.com/blureshot/zondex-python/issues"
+Changelog = "https://github.com/blureshot/zondex-python/releases"
+
+[tool.setuptools.dynamic]
+version = { attr = "zondex._version.__version__" }
+
+[tool.setuptools.package-data]
+zondex = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["UP006", "UP007", "UP035", "UP045"]
